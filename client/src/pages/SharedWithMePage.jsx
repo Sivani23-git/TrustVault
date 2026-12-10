@@ -134,15 +134,15 @@ export default function SharedWithMePage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+      <section className="pastel-card p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BDD7F2] bg-[#DCEBFA] text-[#2E4C6B]">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-white">Shared With Me</h1>
-              <p className="text-xs text-slate-400">
+              <h1 className="text-xl font-semibold text-[#594568]">Shared With Me</h1>
+              <p className="text-xs text-[#6B5F75]">
                 Documents actively shared with your account; permissions are verified on every request
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function SharedWithMePage() {
             type="button"
             onClick={refreshShared}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white disabled:opacity-60"
+            className="pastel-btn-secondary self-start px-3 py-1.5 text-xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -160,30 +160,27 @@ export default function SharedWithMePage() {
         </div>
 
         {errorMessage && (
-          <div
-            role="alert"
-            className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
-          >
+          <div role="alert" className="pastel-alert-error mt-5">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="mt-8 flex items-center justify-center py-8 text-sm text-slate-400">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-emerald-400" />
+          <div className="mt-8 flex items-center justify-center py-8 text-sm text-[#594568]">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#594568]" />
             Loading shared documents...
           </div>
         ) : sharedItems.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-            <Users className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-3 text-sm font-medium text-slate-300">No documents shared with you</p>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="mt-6 rounded-xl border border-dashed border-[#CDBCEB] bg-[#FBF9F7] p-8 text-center">
+            <Users className="mx-auto h-8 w-8 text-[#9E8FB2]" />
+            <p className="mt-3 text-sm font-medium text-[#594568]">No documents shared with you</p>
+            <p className="mt-1 text-xs text-[#6B5F75]">
               When another user shares a document with your email, it will appear here.
             </p>
           </div>
         ) : (
-          <ul className="mt-6 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950/50">
+          <ul className="mt-6 divide-y divide-[#EDE5F4] rounded-xl border border-[#E8DDF5] bg-[#FBF9F7]">
             {sharedItems.map((item) => {
               const { document: doc, owner, permission, sharedAt, shareId } = item;
               const isDownloading = downloadingId === doc.id;
@@ -192,31 +189,29 @@ export default function SharedWithMePage() {
               return (
                 <li
                   key={shareId}
-                  className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 bg-white/75 p-4 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-[#F3EBDD]/40 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-sky-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#BDD7F2] bg-[#DCEBFA] text-[#2E4C6B]">
                       <FileText className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-semibold text-[#342D3A]">
                           {doc.originalName}
                         </p>
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-medium text-slate-300">
-                          {formatLabel}
-                        </span>
+                        <span className="pastel-badge-beige">{formatLabel}</span>
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                          className={
                             permission === 'download'
-                              ? 'bg-sky-500/15 text-sky-300'
-                              : 'bg-amber-500/15 text-amber-300'
-                          }`}
+                              ? 'pastel-badge-blue'
+                              : 'pastel-badge-pink'
+                          }
                         >
                           {permission === 'download' ? 'View & Download' : 'View only'}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-[#6B5F75]">
                         Shared by {owner.name} ({owner.email}) • {formatFileSize(doc.fileSize)} •{' '}
                         {new Date(sharedAt).toLocaleString()}
                       </p>
@@ -227,7 +222,7 @@ export default function SharedWithMePage() {
                     <button
                       type="button"
                       onClick={() => handleViewShared(item)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700 hover:text-white"
+                      className="pastel-btn-blue"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       View
@@ -238,7 +233,7 @@ export default function SharedWithMePage() {
                         type="button"
                         onClick={() => handleDownloadShared(doc)}
                         disabled={isDownloading}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20 disabled:opacity-60"
+                        className="pastel-btn-primary px-3 py-1.5 text-xs"
                       >
                         {isDownloading ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />

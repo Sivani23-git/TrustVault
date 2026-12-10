@@ -12,7 +12,7 @@ import NotFoundPage from '../pages/NotFoundPage';
 export default function AppRoutes() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+      <div className="flex min-h-screen flex-col bg-gradient-to-b from-[#FBF9F7] via-[#FBF9F7] to-[#F3EBDD]/55 text-[#342D3A]">
         <Navbar />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
           <Routes>

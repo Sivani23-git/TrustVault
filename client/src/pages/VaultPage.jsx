@@ -277,47 +277,53 @@ export default function VaultPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+      <section className="pastel-card p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
               <FolderLock className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-white">Document Vault</h1>
-              <p className="text-xs text-slate-400">
+              <h1 className="text-xl font-semibold text-[#594568]">Document Vault</h1>
+              <p className="text-xs text-[#6B5F75]">
                 Private GridFS document storage restricted to your account
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/25">
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#B9DEC8] bg-[#EAF6EE] px-3 py-1 text-xs font-medium text-[#24563A]">
             <ShieldCheck className="h-3.5 w-3.5" />
             Session Active
           </span>
         </div>
 
         {user && (
-          <div className="mt-6 grid gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:grid-cols-3">
+          <div className="pastel-subcard mt-6 grid gap-3 p-4 sm:grid-cols-3">
             <div className="flex items-center gap-2.5 text-sm">
-              <User className="h-4 w-4 text-emerald-400" />
-              <div>
-                <p className="text-xs text-slate-400">Account</p>
-                <p className="font-medium text-white">{user.name}</p>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
+                <User className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs text-[#6B5F75]">Account</p>
+                <p className="truncate font-medium text-[#342D3A]">{user.name}</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 text-sm">
-              <Mail className="h-4 w-4 text-emerald-400" />
-              <div>
-                <p className="text-xs text-slate-400">Email</p>
-                <p className="font-medium text-white">{user.email}</p>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#BDD7F2] bg-[#DCEBFA] text-[#2E4C6B]">
+                <Mail className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs text-[#6B5F75]">Email</p>
+                <p className="truncate font-medium text-[#342D3A]">{user.email}</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5 text-sm">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <div>
-                <p className="text-xs text-slate-400">Role</p>
-                <p className="font-medium capitalize text-white">{user.role}</p>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EBC1CE] bg-[#F8DDE5] text-[#6C344A]">
+                <ShieldCheck className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs text-[#6B5F75]">Role</p>
+                <p className="font-medium capitalize text-[#342D3A]">{user.role}</p>
               </div>
             </div>
           </div>
@@ -327,11 +333,9 @@ export default function VaultPage() {
       {statusMessage.text && (
         <div
           role={statusMessage.type === 'error' ? 'alert' : 'status'}
-          className={`flex items-start gap-2.5 rounded-xl border p-4 text-sm ${
-            statusMessage.type === 'error'
-              ? 'border-rose-500/30 bg-rose-500/10 text-rose-300'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-          }`}
+          className={
+            statusMessage.type === 'error' ? 'pastel-alert-error' : 'pastel-alert-success'
+          }
         >
           {statusMessage.type === 'error' ? (
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -342,12 +346,14 @@ export default function VaultPage() {
         </div>
       )}
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+      <section className="pastel-card p-6 sm:p-8">
         <div className="flex items-center gap-2.5">
-          <Upload className="h-5 w-5 text-emerald-400" />
-          <h2 className="text-lg font-semibold text-white">Upload Private Document</h2>
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
+            <Upload className="h-4 w-4" />
+          </div>
+          <h2 className="text-lg font-semibold text-[#594568]">Upload Private Document</h2>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1.5 text-xs text-[#6B5F75]">
           Accepted formats: PDF, DOCX, TXT, PNG (max 10 MB). Files are stored privately in
           MongoDB GridFS with no public URLs.
         </p>
@@ -361,12 +367,12 @@ export default function VaultPage() {
               onChange={handleFileChange}
               disabled={uploading}
               aria-label="Select document to upload"
-              className="block w-full cursor-pointer rounded-lg border border-slate-700 bg-slate-950 text-sm text-slate-300 file:mr-4 file:cursor-pointer file:border-0 file:bg-slate-800 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-emerald-300 hover:file:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="block w-full cursor-pointer rounded-xl border border-[#CDBCEB] bg-[#FBF9F7] text-sm text-[#594568] transition file:mr-4 file:cursor-pointer file:border-0 file:border-r file:border-[#CDBCEB] file:bg-[#E8DDF5] file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-[#594568] hover:file:bg-[#CDBCEB] disabled:cursor-not-allowed disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={uploading || !selectedFile}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="pastel-btn-primary shrink-0 px-5 py-2.5"
             >
               {uploading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -378,21 +384,21 @@ export default function VaultPage() {
           </div>
 
           {selectedFile && !uploading && (
-            <p className="text-xs text-slate-400">
-              Selected: <span className="font-medium text-slate-200">{selectedFile.name}</span> (
+            <p className="text-xs text-[#6B5F75]">
+              Selected: <span className="font-semibold text-[#594568]">{selectedFile.name}</span> (
               {formatFileSize(selectedFile.size)})
             </p>
           )}
 
           {uploading && (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-slate-300">
+              <div className="flex items-center justify-between text-xs font-medium text-[#594568]">
                 <span>Uploading securely to GridFS...</span>
                 <span>{uploadProgress}%</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8DDF5]">
                 <div
-                  className="h-full bg-emerald-500 transition-all duration-150"
+                  className="h-full rounded-full bg-[#594568] transition-all duration-150"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -401,11 +407,11 @@ export default function VaultPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+      <section className="pastel-card p-6 sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-white">Your Private Documents</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-lg font-semibold text-[#594568]">Your Private Documents</h2>
+            <p className="text-xs text-[#6B5F75]">
               Only documents owned by your account are listed here
             </p>
           </div>
@@ -414,7 +420,7 @@ export default function VaultPage() {
             type="button"
             onClick={refreshDocuments}
             disabled={loadingDocs}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white disabled:opacity-60"
+            className="pastel-btn-secondary px-3 py-1.5 text-xs"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingDocs ? 'animate-spin' : ''}`} />
             Refresh
@@ -422,20 +428,20 @@ export default function VaultPage() {
         </div>
 
         {loadingDocs ? (
-          <div className="mt-6 flex items-center justify-center py-8 text-sm text-slate-400">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-emerald-400" />
+          <div className="mt-6 flex items-center justify-center py-8 text-sm text-[#594568]">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#594568]" />
             Loading your documents...
           </div>
         ) : documents.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-            <FileText className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-3 text-sm font-medium text-slate-300">No documents uploaded yet</p>
-            <p className="mt-1 text-xs text-slate-500">
+          <div className="mt-6 rounded-xl border border-dashed border-[#CDBCEB] bg-[#FBF9F7] p-8 text-center">
+            <FileText className="mx-auto h-8 w-8 text-[#9E8FB2]" />
+            <p className="mt-3 text-sm font-medium text-[#594568]">No documents uploaded yet</p>
+            <p className="mt-1 text-xs text-[#6B5F75]">
               Upload a PDF, DOCX, TXT, or PNG document above to store it privately in your vault.
             </p>
           </div>
         ) : (
-          <ul className="mt-5 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950/50">
+          <ul className="mt-5 divide-y divide-[#EDE5F4] rounded-xl border border-[#E8DDF5] bg-[#FBF9F7]">
             {documents.map((doc) => {
               const isConfirming = confirmingId === doc.id;
               const isDeleting = deletingId === doc.id;
@@ -445,26 +451,24 @@ export default function VaultPage() {
               return (
                 <li
                   key={doc.id}
-                  className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 bg-white/80 p-4 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-[#F3EBDD]/40 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-emerald-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
                       <FileText className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-semibold text-[#342D3A]">
                           {doc.originalName}
                         </p>
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-medium text-slate-300">
-                          {formatLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                        <span className="pastel-badge-beige">{formatLabel}</span>
+                        <span className="pastel-badge-lilac">
                           <Lock className="h-3 w-3" />
                           Private
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-[#6B5F75]">
                         {formatFileSize(doc.fileSize)} • Uploaded{' '}
                         {new Date(doc.createdAt).toLocaleString()}
                       </p>
@@ -477,7 +481,7 @@ export default function VaultPage() {
                         <button
                           type="button"
                           onClick={() => handleViewDocument(doc)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700 hover:text-white"
+                          className="pastel-btn-blue"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           View
@@ -486,7 +490,7 @@ export default function VaultPage() {
                           type="button"
                           onClick={() => handleDownloadDocument(doc)}
                           disabled={isDownloading}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20 disabled:opacity-60"
+                          className="pastel-btn-primary px-3 py-1.5 text-xs"
                         >
                           {isDownloading ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -498,7 +502,7 @@ export default function VaultPage() {
                         <button
                           type="button"
                           onClick={() => setSharingDoc(doc)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 transition hover:bg-sky-500/20"
+                          className="pastel-btn-pink"
                         >
                           <Share2 className="h-3.5 w-3.5" />
                           Share
@@ -506,7 +510,7 @@ export default function VaultPage() {
                         <button
                           type="button"
                           onClick={() => setAuditDoc(doc)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700 hover:text-white"
+                          className="pastel-btn-secondary px-3 py-1.5 text-xs"
                         >
                           <History className="h-3.5 w-3.5" />
                           Audit
@@ -520,7 +524,7 @@ export default function VaultPage() {
                           type="button"
                           onClick={() => handleDeleteConfirmed(doc)}
                           disabled={isDeleting}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#D48BA2] bg-[#EA9AB2] px-3 py-1.5 text-xs font-semibold text-[#342D3A] transition hover:bg-[#E187A2] disabled:opacity-60"
                         >
                           {isDeleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                           {isDeleting ? 'Deleting...' : 'Confirm Delete'}
@@ -529,7 +533,7 @@ export default function VaultPage() {
                           type="button"
                           onClick={() => setConfirmingId(null)}
                           disabled={isDeleting}
-                          className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 disabled:opacity-60"
+                          className="pastel-btn-secondary px-3 py-1.5 text-xs"
                         >
                           Cancel
                         </button>
@@ -538,7 +542,7 @@ export default function VaultPage() {
                       <button
                         type="button"
                         onClick={() => setConfirmingId(doc.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
+                        className="pastel-btn-danger"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Delete

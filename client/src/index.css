@@ -1,9 +1,102 @@
 @import "tailwindcss";
 
+@theme {
+  --color-pastel-bg: #FBF9F7;
+  --color-pastel-beige: #F3EBDD;
+  --color-pastel-surface: #FFFFFF;
+  --color-pastel-lilac: #E8DDF5;
+  --color-pastel-lavender: #CDBCEB;
+  --color-pastel-pink: #F8DDE5;
+  --color-pastel-blue: #DCEBFA;
+  --color-pastel-plum: #594568;
+  --color-pastel-text: #342D3A;
+}
+
 @layer base {
   html,
   body,
   #root {
     min-height: 100%;
+    background-color: #FBF9F7;
+    color: #342D3A;
+  }
+
+  ::selection {
+    background-color: #E8DDF5;
+    color: #342D3A;
+  }
+}
+
+@layer components {
+  .pastel-card {
+    @apply rounded-2xl border border-[#E8DDF5] bg-white shadow-[0_10px_30px_-14px_rgba(89,69,104,0.14)];
+  }
+
+  .pastel-subcard {
+    @apply rounded-xl border border-[#EDE5F4] bg-[#FBF9F7] shadow-[0_4px_14px_-8px_rgba(89,69,104,0.1)];
+  }
+
+  .pastel-input {
+    @apply w-full rounded-xl border border-[#CDBCEB] bg-white px-3.5 py-2.5 text-sm text-[#342D3A] placeholder-[#8A7D95] transition focus:border-[#594568] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E8DDF5];
+  }
+
+  .pastel-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#CDBCEB] bg-[#E8DDF5] px-4 py-2 text-sm font-semibold text-[#342D3A] shadow-xs transition-all duration-150 hover:border-[#B9A4E2] hover:bg-[#CDBCEB] hover:text-[#342D3A] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .pastel-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#E4D9C8] bg-[#F3EBDD] px-4 py-2 text-sm font-medium text-[#594568] transition-all duration-150 hover:border-[#D4C4AC] hover:bg-[#ECE1CF] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .pastel-btn-blue {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#BDD7F2] bg-[#DCEBFA] px-3 py-1.5 text-xs font-semibold text-[#342D3A] transition-all duration-150 hover:border-[#9EC3EA] hover:bg-[#CBE1F8] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .pastel-btn-pink {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#EBC1CE] bg-[#F8DDE5] px-3 py-1.5 text-xs font-semibold text-[#594568] transition-all duration-150 hover:border-[#DFA8B9] hover:bg-[#F3CDD8] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .pastel-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E8B7C5] bg-[#F8DDE5] px-3 py-1.5 text-xs font-semibold text-[#7A2E47] transition-all duration-150 hover:border-[#DB9BAE] hover:bg-[#F4C8D5] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .pastel-alert-success {
+    @apply flex items-start gap-2.5 rounded-xl border border-[#B9DEC8] bg-[#EAF6EE] px-4 py-3 text-sm text-[#24563A];
+  }
+
+  .pastel-alert-error {
+    @apply flex items-start gap-2.5 rounded-xl border border-[#E7B6C4] bg-[#F8DDE5]/85 px-4 py-3 text-sm text-[#742942];
+  }
+
+  .pastel-alert-warning {
+    @apply flex items-start gap-2.5 rounded-xl border border-[#E8CFA5] bg-[#FAF0DC] px-4 py-3 text-sm text-[#6B4A1B];
+  }
+
+  .pastel-alert-info {
+    @apply flex items-start gap-2.5 rounded-xl border border-[#BDD7F2] bg-[#DCEBFA]/75 px-4 py-3 text-sm text-[#2E4C6B];
+  }
+
+  .pastel-badge-lilac {
+    @apply inline-flex items-center gap-1 rounded-full border border-[#CDBCEB] bg-[#E8DDF5] px-2.5 py-0.5 text-xs font-medium text-[#594568];
+  }
+
+  .pastel-badge-blue {
+    @apply inline-flex items-center gap-1 rounded-full border border-[#BDD7F2] bg-[#DCEBFA] px-2.5 py-0.5 text-xs font-medium text-[#2E4C6B];
+  }
+
+  .pastel-badge-pink {
+    @apply inline-flex items-center gap-1 rounded-full border border-[#EBC1CE] bg-[#F8DDE5] px-2.5 py-0.5 text-xs font-medium text-[#6C344A];
+  }
+
+  .pastel-badge-beige {
+    @apply inline-flex items-center gap-1 rounded-full border border-[#E2D6C3] bg-[#F3EBDD] px-2.5 py-0.5 text-xs font-medium text-[#594568];
+  }
+
+  .pastel-modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-[#342D3A]/35 p-4 backdrop-blur-xs;
+  }
+
+  .pastel-modal-panel {
+    @apply w-full overflow-hidden rounded-2xl border border-[#CDBCEB] bg-white shadow-[0_24px_60px_-15px_rgba(89,69,104,0.28)];
   }
 }

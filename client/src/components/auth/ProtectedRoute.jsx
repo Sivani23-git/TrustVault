@@ -9,8 +9,8 @@ export default function ProtectedRoute({ children }) {
   if (loading) {
     return (
       <div className="flex min-h-64 items-center justify-center">
-        <div className="flex items-center gap-2.5 text-sm text-slate-400">
-          <Loader2 className="h-5 w-5 animate-spin text-emerald-400" />
+        <div className="pastel-subcard flex items-center gap-2.5 px-5 py-3 text-sm text-[#594568]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#594568]" />
           Verifying session...
         </div>
       </div>

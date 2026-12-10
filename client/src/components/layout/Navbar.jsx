@@ -4,10 +4,10 @@ import { FolderLock, Loader2, Lock, LogOut, ShieldCheck, User, UserPlus, Users }
 import { useAuth } from '../../hooks/useAuth';
 
 const navLinkClass = ({ isActive }) =>
-  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+  `inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium transition-all duration-150 ${
     isActive
-      ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30'
-      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+      ? 'border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568] shadow-xs'
+      : 'border border-transparent text-[#594568]/85 hover:bg-[#F3EBDD]/70 hover:text-[#342D3A]'
   }`;
 
 export default function Navbar() {
@@ -29,21 +29,21 @@ export default function Navbar() {
   };
 
   return (
-    <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <NavLink to="/" className="flex items-center gap-2.5 text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+    <header className="sticky top-0 z-30 border-b border-[#E8DDF5] bg-white/90 shadow-[0_4px_20px_-14px_rgba(89,69,104,0.18)] backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+        <NavLink to="/" className="flex items-center gap-2.5 text-[#342D3A]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568] shadow-xs">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <span className="text-base font-semibold tracking-tight">TrustVault</span>
-            <span className="ml-2 hidden rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-400 sm:inline">
+            <span className="text-base font-bold tracking-tight text-[#594568]">TrustVault</span>
+            <span className="ml-2 hidden rounded-full border border-[#E4D9C8] bg-[#F3EBDD] px-2.5 py-0.5 text-xs font-medium text-[#594568] sm:inline">
               Secure Vault
             </span>
           </div>
         </NavLink>
 
-        <nav className="flex items-center gap-2">
+        <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <NavLink to="/" end className={navLinkClass}>
             Overview
           </NavLink>
@@ -62,16 +62,16 @@ export default function Navbar() {
           )}
 
           {!loading && isAuthenticated ? (
-            <div className="ml-1 flex items-center gap-2 border-l border-slate-800 pl-3">
-              <span className="hidden items-center gap-1.5 text-xs font-medium text-slate-300 sm:inline-flex">
-                <User className="h-3.5 w-3.5 text-emerald-400" />
+            <div className="ml-1 flex items-center gap-2 border-l border-[#E8DDF5] pl-3">
+              <span className="hidden items-center gap-1.5 rounded-full border border-[#BDD7F2] bg-[#DCEBFA]/70 px-2.5 py-1 text-xs font-medium text-[#342D3A] sm:inline-flex">
+                <User className="h-3.5 w-3.5 text-[#594568]" />
                 {user.name}
               </span>
               <button
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#EBC1CE] bg-[#F8DDE5]/80 px-3 py-1.5 text-sm font-medium text-[#594568] transition-all duration-150 hover:border-[#DFA8B9] hover:bg-[#F3CDD8] hover:text-[#342D3A] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loggingOut ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

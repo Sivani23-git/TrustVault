@@ -6,20 +6,22 @@ export default function AuditHistoryModal({ document: doc, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="pastel-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label={`Audit history for ${doc.originalName}`}
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-800 px-5 py-4">
+      <div className="pastel-modal-panel flex max-h-[90vh] max-w-3xl flex-col">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E8DDF5] bg-[#FBF9F7] px-5 py-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <History className="h-5 w-5 shrink-0 text-emerald-400" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
+              <History className="h-4 w-4" />
+            </div>
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold text-white">
+              <h3 className="truncate text-sm font-semibold text-[#594568]">
                 Audit History — &ldquo;{doc.originalName}&rdquo;
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#6B5F75]">
                 Append-only HMAC-SHA256 tamper-evident activity trail
               </p>
             </div>
@@ -29,7 +31,7 @@ export default function AuditHistoryModal({ document: doc, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close audit history dialog"
-            className="rounded-lg border border-slate-700 p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-xl border border-[#E4D9C8] bg-white p-1.5 text-[#594568] transition hover:bg-[#F3EBDD]"
           >
             <X className="h-4 w-4" />
           </button>

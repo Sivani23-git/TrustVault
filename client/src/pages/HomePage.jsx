@@ -67,31 +67,33 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+      <section className="pastel-card relative overflow-hidden p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/25">
+          <div className="space-y-2.5">
+            <span className="pastel-badge-pink px-3 py-1">
               SNOVASYS Fresher Hiring Challenge 2026
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[#594568] sm:text-3xl">
               TrustVault Workspace Initialized
             </h1>
-            <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#5D5366] sm:text-base">
               Full-stack project foundation with React, Vite, Tailwind CSS, Express, MongoDB
               Atlas, GridFS-ready storage architecture, and hardened server-side sessions.
             </p>
           </div>
 
-          <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-950/80 p-4 sm:min-w-72">
+          <div className="pastel-subcard shrink-0 p-4 sm:min-w-72">
             <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <Server className="h-4 w-4 text-emerald-400" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#594568]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#BDD7F2] bg-[#DCEBFA] text-[#342D3A]">
+                  <Server className="h-4 w-4" />
+                </span>
                 API Health Check
               </div>
               <button
                 type="button"
                 onClick={handleRefresh}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                className="pastel-btn-secondary px-2.5 py-1 text-xs"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Refresh
@@ -100,24 +102,24 @@ export default function HomePage() {
 
             <div className="mt-3 flex items-center gap-2 text-xs">
               <Activity
-                className={`h-4 w-4 ${
+                className={`h-4 w-4 shrink-0 ${
                   health.status === 'online'
-                    ? 'text-emerald-400'
+                    ? 'text-[#2D6E4B]'
                     : health.status === 'offline'
-                      ? 'text-rose-400'
-                      : 'text-amber-400'
+                      ? 'text-[#9A3352]'
+                      : 'text-[#8C5E1A]'
                 }`}
               />
               {health.status === 'checking' && (
-                <span className="text-amber-300">Checking GET /api/health...</span>
+                <span className="font-medium text-[#7A531C]">Checking GET /api/health...</span>
               )}
               {health.status === 'online' && (
-                <span className="text-emerald-300">
+                <span className="font-medium text-[#24563A]">
                   Connected ({health.data?.service} — DB: {health.data?.database})
                 </span>
               )}
               {health.status === 'offline' && (
-                <span className="text-rose-300">Backend unreachable: {health.error}</span>
+                <span className="font-medium text-[#742942]">Backend unreachable: {health.error}</span>
               )}
             </div>
           </div>
@@ -125,22 +127,34 @@ export default function HomePage() {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        {plannedModules.map(({ title, description, icon: Icon }) => (
-          <div
-            key={title}
-            className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-slate-700"
-          >
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-emerald-400">
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-semibold text-white">{title}</h2>
-                <p className="mt-1 text-sm text-slate-400">{description}</p>
+        {plannedModules.map(({ title, description, icon: Icon }, idx) => {
+          const iconContainers = [
+            'border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]',
+            'border-[#BDD7F2] bg-[#DCEBFA] text-[#2E4C6B]',
+            'border-[#EBC1CE] bg-[#F8DDE5] text-[#6C344A]',
+            'border-[#E2D6C3] bg-[#F3EBDD] text-[#594568]',
+          ];
+          return (
+            <div
+              key={title}
+              className="pastel-card p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#CDBCEB]"
+            >
+              <div className="flex items-start gap-3.5">
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                    iconContainers[idx % iconContainers.length]
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-[#594568]">{title}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-[#5D5366]">{description}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
     </div>
   );

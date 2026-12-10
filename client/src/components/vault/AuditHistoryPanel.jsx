@@ -26,16 +26,16 @@ const ACTION_LABELS = {
 };
 
 const ACTION_BADGE_CLASSES = {
-  DOCUMENT_UPLOAD: 'bg-emerald-500/15 text-emerald-300',
-  DOCUMENT_VIEW: 'bg-sky-500/15 text-sky-300',
-  DOCUMENT_DOWNLOAD: 'bg-indigo-500/15 text-indigo-300',
-  DOCUMENT_SHARE: 'bg-cyan-500/15 text-cyan-300',
-  SHARE_REVOKE: 'bg-amber-500/15 text-amber-300',
-  DOCUMENT_DELETE: 'bg-rose-500/15 text-rose-300',
-  ACCESS_DENIED: 'bg-rose-500/20 text-rose-300',
-  LOGIN_SUCCESS: 'bg-emerald-500/15 text-emerald-300',
-  LOGIN_FAILURE: 'bg-rose-500/15 text-rose-300',
-  LOGOUT: 'bg-slate-700 text-slate-200',
+  DOCUMENT_UPLOAD: 'border border-[#B9DEC8] bg-[#EAF6EE] text-[#24563A]',
+  DOCUMENT_VIEW: 'border border-[#BDD7F2] bg-[#DCEBFA] text-[#2E4C6B]',
+  DOCUMENT_DOWNLOAD: 'border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]',
+  DOCUMENT_SHARE: 'border border-[#B8DFDF] bg-[#E3F4F4] text-[#245357]',
+  SHARE_REVOKE: 'border border-[#E8CFA5] bg-[#FAF0DC] text-[#6B4A1B]',
+  DOCUMENT_DELETE: 'border border-[#E8B7C5] bg-[#F8DDE5] text-[#7A2E47]',
+  ACCESS_DENIED: 'border border-[#DF9EB1] bg-[#F4C8D5] text-[#6E1F39]',
+  LOGIN_SUCCESS: 'border border-[#B9DEC8] bg-[#EAF6EE] text-[#24563A]',
+  LOGIN_FAILURE: 'border border-[#E8B7C5] bg-[#F8DDE5] text-[#7A2E47]',
+  LOGOUT: 'border border-[#E2D6C3] bg-[#F3EBDD] text-[#594568]',
 };
 
 function formatDetails(details) {
@@ -102,12 +102,12 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:flex-row sm:items-center">
+      <div className="pastel-subcard flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#6B5F75]">
             Target Document
           </p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
+          <p className="mt-0.5 text-sm font-semibold text-[#594568]">
             {docMeta.originalName || documentName || docMeta.id}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
           type="button"
           onClick={handleVerifyIntegrity}
           disabled={verifying || loading || Boolean(error)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="pastel-btn-primary shrink-0 py-2 text-xs"
         >
           {verifying ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -130,17 +130,17 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
       {verification && (
         <div
           role="status"
-          className={`rounded-xl border p-4 text-xs ${
+          className={
             verification.valid
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
-              : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
-          }`}
+              ? 'pastel-alert-success text-xs'
+              : 'pastel-alert-error text-xs'
+          }
         >
           <div className="flex items-start gap-2.5">
             {verification.valid ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             ) : (
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             )}
             <div className="space-y-1">
               <p className="font-semibold">
@@ -154,7 +154,7 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
                 {new Date(verification.verifiedAt).toLocaleString()}.
               </p>
               {!verification.valid && verification.issues?.length > 0 && (
-                <ul className="mt-2 list-disc space-y-0.5 pl-4 text-rose-300">
+                <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[#742942]">
                   {verification.issues.map((issue, idx) => (
                     <li key={`${issue.sequence}-${idx}`}>
                       Sequence #{issue.sequence}: {issue.reason} — {issue.message}
@@ -168,38 +168,34 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
       )}
 
       {verifyError && (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300"
-        >
+        <div role="alert" className="pastel-alert-error text-xs">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{verifyError}</span>
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-10 text-sm text-slate-400">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin text-emerald-400" />
+        <div className="flex items-center justify-center py-10 text-sm text-[#594568]">
+          <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#594568]" />
           Loading chronological audit trail...
         </div>
       ) : error ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300"
-        >
+        <div role="alert" className="pastel-alert-error">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       ) : logs.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-          <History className="mx-auto h-7 w-7 text-slate-600" />
-          <p className="mt-2 text-sm font-medium text-slate-300">No audit events recorded yet</p>
+        <div className="rounded-xl border border-dashed border-[#CDBCEB] bg-[#FBF9F7] p-8 text-center">
+          <History className="mx-auto h-7 w-7 text-[#9E8FB2]" />
+          <p className="mt-2 text-sm font-medium text-[#594568]">No audit events recorded yet</p>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950/50">
+        <ul className="divide-y divide-[#EDE5F4] rounded-xl border border-[#E8DDF5] bg-[#FBF9F7]">
           {logs.map((entry) => {
             const label = ACTION_LABELS[entry.action] || entry.action;
-            const badgeClass = ACTION_BADGE_CLASSES[entry.action] || 'bg-slate-800 text-slate-200';
+            const badgeClass =
+              ACTION_BADGE_CLASSES[entry.action] ||
+              'border border-[#E2D6C3] bg-[#F3EBDD] text-[#594568]';
             const actorDisplay = entry.actor
               ? entry.actor.email
                 ? `${entry.actor.name} (${entry.actor.email})`
@@ -207,30 +203,34 @@ export default function AuditHistoryPanel({ documentId, documentName = '' }) {
               : 'System / Anonymous';
 
             return (
-              <li key={entry.id} className="space-y-1.5 p-4 text-xs">
+              <li
+                key={entry.id}
+                className="space-y-1.5 bg-white/80 p-4 text-xs first:rounded-t-xl last:rounded-b-xl"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-400">
+                    <span className="rounded-md border border-[#E4D9C8] bg-[#F3EBDD] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#594568]">
                       #{entry.sequence}
                     </span>
-                    <span className={`rounded px-2 py-0.5 font-semibold ${badgeClass}`}>
+                    <span className={`rounded-full px-2.5 py-0.5 font-semibold ${badgeClass}`}>
                       {label}
                     </span>
                   </div>
-                  <span className="text-slate-400">
+                  <span className="text-[#6B5F75]">
                     {new Date(entry.timestamp).toLocaleString()}
                   </span>
                 </div>
 
-                <p className="text-slate-300">
-                  <span className="text-slate-500">Actor:</span> {actorDisplay}
+                <p className="text-[#342D3A]">
+                  <span className="font-medium text-[#6B5F75]">Actor:</span> {actorDisplay}
                 </p>
-                <p className="text-slate-400">
-                  <span className="text-slate-500">Document:</span>{' '}
+                <p className="text-[#5D5366]">
+                  <span className="font-medium text-[#6B5F75]">Document:</span>{' '}
                   {docMeta.originalName || entry.documentId || 'N/A'}
                 </p>
-                <p className="break-words text-slate-400">
-                  <span className="text-slate-500">Details:</span> {formatDetails(entry.details)}
+                <p className="break-words text-[#5D5366]">
+                  <span className="font-medium text-[#6B5F75]">Details:</span>{' '}
+                  {formatDetails(entry.details)}
                 </p>
               </li>
             );

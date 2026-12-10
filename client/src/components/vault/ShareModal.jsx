@@ -118,20 +118,22 @@ export default function ShareModal({ document: doc, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="pastel-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label={`Manage sharing for ${doc.originalName}`}
     >
-      <div className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-800 px-5 py-4">
+      <div className="pastel-modal-panel flex max-h-[90vh] max-w-xl flex-col">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E8DDF5] bg-[#FBF9F7] px-5 py-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Share2 className="h-5 w-5 shrink-0 text-emerald-400" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
+              <Share2 className="h-4 w-4" />
+            </div>
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold text-white">
+              <h3 className="truncate text-sm font-semibold text-[#594568]">
                 Share &ldquo;{doc.originalName}&rdquo;
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#6B5F75]">
                 Grant or immediately revoke recipient access
               </p>
             </div>
@@ -141,7 +143,7 @@ export default function ShareModal({ document: doc, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="rounded-lg border border-slate-700 p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-xl border border-[#E4D9C8] bg-white p-1.5 text-[#594568] transition hover:bg-[#F3EBDD]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -151,11 +153,11 @@ export default function ShareModal({ document: doc, onClose }) {
           {feedback.text && (
             <div
               role={feedback.type === 'error' ? 'alert' : 'status'}
-              className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-xs ${
+              className={
                 feedback.type === 'error'
-                  ? 'border-rose-500/30 bg-rose-500/10 text-rose-300'
-                  : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-              }`}
+                  ? 'pastel-alert-error text-xs'
+                  : 'pastel-alert-success text-xs'
+              }
             >
               {feedback.type === 'error' ? (
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -170,7 +172,7 @@ export default function ShareModal({ document: doc, onClose }) {
             <div>
               <label
                 htmlFor="share-recipient-email"
-                className="block text-xs font-medium text-slate-200"
+                className="block text-xs font-medium text-[#594568]"
               >
                 Recipient Email
               </label>
@@ -181,14 +183,14 @@ export default function ShareModal({ document: doc, onClose }) {
                 onChange={(e) => setRecipientEmail(e.target.value)}
                 disabled={submitting}
                 placeholder="colleague@example.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-60"
+                className="pastel-input mt-1.5 py-2 disabled:opacity-60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="share-permission"
-                className="block text-xs font-medium text-slate-200"
+                className="block text-xs font-medium text-[#594568]"
               >
                 Permission Level
               </label>
@@ -197,7 +199,7 @@ export default function ShareModal({ document: doc, onClose }) {
                 value={permission}
                 onChange={(e) => setPermission(e.target.value)}
                 disabled={submitting}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-60"
+                className="pastel-input mt-1.5 py-2 disabled:opacity-60"
               >
                 <option value="view">View only (cannot download)</option>
                 <option value="download">View &amp; Download</option>
@@ -207,7 +209,7 @@ export default function ShareModal({ document: doc, onClose }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="pastel-btn-primary w-full"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -218,23 +220,23 @@ export default function ShareModal({ document: doc, onClose }) {
             </button>
           </form>
 
-          <div className="border-t border-slate-800 pt-5">
+          <div className="border-t border-[#E8DDF5] pt-5">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-emerald-400" />
-              <h4 className="text-sm font-semibold text-white">Active Shares</h4>
+              <Users className="h-4 w-4 text-[#594568]" />
+              <h4 className="text-sm font-semibold text-[#594568]">Active Shares</h4>
             </div>
 
             {loadingShares ? (
-              <div className="mt-4 flex items-center justify-center py-6 text-xs text-slate-400">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin text-emerald-400" />
+              <div className="mt-4 flex items-center justify-center py-6 text-xs text-[#594568]">
+                <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#594568]" />
                 Loading active shares...
               </div>
             ) : shares.length === 0 ? (
-              <p className="mt-3 rounded-lg border border-dashed border-slate-800 bg-slate-950/50 p-4 text-center text-xs text-slate-400">
+              <p className="mt-3 rounded-xl border border-dashed border-[#CDBCEB] bg-[#FBF9F7] p-4 text-center text-xs text-[#6B5F75]">
                 This document has no active shares.
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950/50">
+              <ul className="mt-3 divide-y divide-[#EDE5F4] rounded-xl border border-[#E8DDF5] bg-[#FBF9F7]">
                 {shares.map((share) => {
                   const isConfirming = confirmingShareId === share.id;
                   const isRevoking = revokingShareId === share.id;
@@ -242,24 +244,24 @@ export default function ShareModal({ document: doc, onClose }) {
                   return (
                     <li
                       key={share.id}
-                      className="flex flex-col justify-between gap-3 p-3.5 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 bg-white/80 p-3.5 first:rounded-t-xl last:rounded-b-xl sm:flex-row sm:items-center"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="truncate text-sm font-medium text-white">
+                          <p className="truncate text-sm font-medium text-[#342D3A]">
                             {share.recipient?.name || share.recipient?.email || 'Unknown user'}
                           </p>
                           <span
-                            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                            className={
                               share.permission === 'download'
-                                ? 'bg-sky-500/15 text-sky-300'
-                                : 'bg-amber-500/15 text-amber-300'
-                            }`}
+                                ? 'pastel-badge-blue'
+                                : 'pastel-badge-pink'
+                            }
                           >
                             {share.permission === 'download' ? 'View & Download' : 'View only'}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-slate-400">
+                        <p className="mt-0.5 truncate text-xs text-[#6B5F75]">
                           {share.recipient?.email || 'Deleted account'} • Shared{' '}
                           {new Date(share.createdAt).toLocaleString()}
                         </p>
@@ -272,7 +274,7 @@ export default function ShareModal({ document: doc, onClose }) {
                               type="button"
                               onClick={() => handleRevokeConfirmed(share)}
                               disabled={isRevoking}
-                              className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-2.5 py-1 text-xs font-semibold text-white hover:bg-rose-400 disabled:opacity-60"
+                              className="inline-flex items-center gap-1 rounded-xl border border-[#D48BA2] bg-[#EA9AB2] px-2.5 py-1 text-xs font-semibold text-[#342D3A] transition hover:bg-[#E187A2] disabled:opacity-60"
                             >
                               {isRevoking && <Loader2 className="h-3 w-3 animate-spin" />}
                               {isRevoking ? 'Revoking...' : 'Confirm Revoke'}
@@ -281,7 +283,7 @@ export default function ShareModal({ document: doc, onClose }) {
                               type="button"
                               onClick={() => setConfirmingShareId(null)}
                               disabled={isRevoking}
-                              className="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-800 disabled:opacity-60"
+                              className="pastel-btn-secondary px-2.5 py-1 text-xs"
                             >
                               Cancel
                             </button>
@@ -290,7 +292,7 @@ export default function ShareModal({ document: doc, onClose }) {
                           <button
                             type="button"
                             onClick={() => setConfirmingShareId(share.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
+                            className="pastel-btn-danger px-2.5 py-1 text-xs"
                           >
                             <UserMinus className="h-3.5 w-3.5" />
                             Revoke

@@ -72,29 +72,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+    <div className="pastel-card mx-auto max-w-md p-6 sm:p-8">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CDBCEB] bg-[#E8DDF5] text-[#594568]">
           <Lock className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-white">Sign In to TrustVault</h1>
-          <p className="text-xs text-slate-400">Session-backed authentication</p>
+          <h1 className="text-xl font-semibold text-[#594568]">Sign In to TrustVault</h1>
+          <p className="text-xs text-[#6B5F75]">Session-backed authentication</p>
         </div>
       </div>
 
       {infoMessage && (
-        <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+        <div className="pastel-alert-success mt-5">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{infoMessage}</span>
         </div>
       )}
 
       {serverError && (
-        <div
-          role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300"
-        >
+        <div role="alert" className="pastel-alert-error mt-5">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{serverError}</span>
         </div>
@@ -102,7 +99,7 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         <div>
-          <label htmlFor="login-email" className="block text-sm font-medium text-slate-200">
+          <label htmlFor="login-email" className="block text-sm font-medium text-[#594568]">
             Email address
           </label>
           <input
@@ -114,15 +111,15 @@ export default function LoginPage() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="you@example.com"
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-60"
+            className="pastel-input mt-1.5 disabled:opacity-60"
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors.email}</p>
+            <p className="mt-1 text-xs font-medium text-[#8B2B4B]">{fieldErrors.email}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="login-password" className="block text-sm font-medium text-slate-200">
+          <label htmlFor="login-password" className="block text-sm font-medium text-[#594568]">
             Password
           </label>
           <input
@@ -134,17 +131,17 @@ export default function LoginPage() {
             onChange={handleChange}
             disabled={submitting}
             placeholder="Enter your password"
-            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-60"
+            className="pastel-input mt-1.5 disabled:opacity-60"
           />
           {fieldErrors.password && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors.password}</p>
+            <p className="mt-1 text-xs font-medium text-[#8B2B4B]">{fieldErrors.password}</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="pastel-btn-primary w-full py-2.5"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           {submitting ? 'Signing in...' : 'Sign In'}
@@ -152,10 +149,10 @@ export default function LoginPage() {
       </form>
 
       <div className="mt-6 flex items-center justify-between text-sm">
-        <Link to="/register" className="text-emerald-400 hover:text-emerald-300">
+        <Link to="/register" className="font-medium text-[#594568] underline decoration-[#CDBCEB] underline-offset-4 hover:text-[#342D3A]">
           Need an account? Register →
         </Link>
-        <Link to="/" className="text-slate-400 hover:text-slate-200">
+        <Link to="/" className="text-[#6B5F75] hover:text-[#594568]">
           Home
         </Link>
       </div>
